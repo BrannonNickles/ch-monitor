@@ -6,6 +6,11 @@ Checks chromehearts.com every few minutes and posts to a Discord channel when:
 - **a new category page appears** — drops like hoodies, eyewear and sweatpants often live on
   pages that aren't in the nav menu, but they're in the site's sitemap, which this reads
 - **an empty category goes live** (went from 0 products to some)
+- **hidden drops** — some drops (e.g. `/silichrome`) have no category page and aren't in the sitemap or nav,
+  but their products already appear in the site-wide product list, which this reads every run
+- **page up, stock not live yet** (grey embed) — the product page exists but checkout isn't open.
+  The monitor keeps checking it (for `CH_WATCH_NEW_HOURS`, default 72) and posts **STOCK LIVE** (green) the moment it opens,
+  with every size/colour marked ✅ or ❌
 - **restocks** (yellow embed) — see below
 
 ## How restock detection works
