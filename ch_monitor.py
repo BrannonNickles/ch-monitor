@@ -105,10 +105,18 @@ MUTE_RESTOCK_WORDS = _csv("CH_MUTE_RESTOCK_WORDS", "incense")
 # Always alert on these product IDs, even inside a muted category, and stock-check them every run.
 ALWAYS_ALERT = {x.upper() for x in _csv("CH_ALWAYS_ALERT", "148310SLVXXX186")}
 WATCH |= ALWAYS_ALERT
+# Priority: any product whose name contains one of these words (including future versions
+# with new IDs) always alerts, is stock-checked every run, and gets a 🔥 in the alert title.
+PRIORITY_WORDS = _csv("CH_PRIORITY_WORDS", "matchstick")
+
+
+def is_priority(pid, rec):
+    name = (rec.get("name") or "").lower() + " " + (rec.get("url") or "").lower()
+    return pid.upper() in ALWAYS_ALERT or any(w in name for w in PRIORITY_WORDS)
 
 
 def restock_muted(pid, rec):
-    if pid.upper() in ALWAYS_ALERT:
+    if is_priority(pid, rec):
         return False
     name = (rec.get("name") or "").lower()
     return rec.get("category", "").lower() in MUTE_RESTOCK_CATS or any(w in name for w in MUTE_RESTOCK_WORDS)
@@ -504,7 +512,10 @@ def check():
         if recently_alerted(rec, label):
             log(f"  (cooldown) skipping {label} for {pid}")
             return
-        alerts.append(product_embed(pid, rec, label, d))
+        e = product_embed(pid, rec, label, d)
+        if is_priority(pid, rec):
+            e["title"] = ("🔥 " + e["title"])[:256]
+        alerts.append(e)
         rec.setdefault("alerts", {})[label] = now
 
     # ---- pass 1: site-wide grid (catches hidden categories) + every category grid
@@ -590,7 +601,7 @@ def check():
     # ---- pass 2: stock checks (watched, recently-dropped not-yet-live, or deep check)
     def watching(pid, r):
         wu = r.get("watch_until")
-        return (pid in WATCH or (DEEP_CHECK and r.get("in_grid"))
+        return (pid in WATCH or is_priority(pid, r) or (DEEP_CHECK and r.get("in_grid"))
                 or (wu and datetime.fromisoformat(wu) > now_dt))
     to_check = [pid for pid, r in products.items()
                 if pid not in restocked and pid not in new_pids and watching(pid, r)]
@@ -646,11 +657,13 @@ def check():
         log(f"{len(alerts)} alert(s) - sending to Discord")
         kinds = set()
         for e in alerts:
-            t = e["title"]
+            t = e["title"].removeprefix("🔥 ")
             kinds.add("stock live" if t.startswith("STOCK LIVE") else
                       "restock" if t.startswith("RESTOCK") else
                       "price change" if t.startswith("PRICE") else "drop")
         msg = "Chrome Hearts " + " + ".join(sorted(kinds)) + " detected"
+        if any(e["title"].startswith("🔥") for e in alerts):
+            msg = "🔥 PRIORITY ITEM - " + msg
         send(alerts, content=f"{PING} {msg}".strip())
     else:
         log("Nothing new.")

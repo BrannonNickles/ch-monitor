@@ -26,7 +26,7 @@ The monitor remembers whether each product was buyable last time and alerts when
 
 **Muted restocks:** restock alerts are off for `scents`, `baccarat`, `underwear`/`boxers-leggings` and `socks`,
 and for anything with "incense" in the name. New products, stock-live and price alerts for them still come through.
-The matchstick holder (`148310SLVXXX186`) always alerts and is stock-checked every run.
+Anything with "matchstick" in its name (the holder `148310SLVXXX186`, or any future version under a new ID) always alerts, is stock-checked every run, and gets a 🔥 in the title (`CH_PRIORITY_WORDS`).
 Change these with the `CH_MUTE_RESTOCK`, `CH_MUTE_RESTOCK_WORDS` and `CH_ALWAYS_ALERT` variables (comma-separated).
 
 `CH_COOLDOWN_MIN` (default 30) stops the same item pinging over and over if it flickers in and out of stock.
