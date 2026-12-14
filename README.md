@@ -12,6 +12,7 @@ Checks chromehearts.com every few minutes and posts to a Discord channel when:
   The monitor keeps checking it (for `CH_WATCH_NEW_HOURS`, default 72) and posts **STOCK LIVE** (green) the moment it opens,
   with every size/colour marked ✅ or ❌
 - **restocks** (yellow embed) — see below
+- **price changes** (blue embed) — "PRICE UP" / "PRICE DROP" with old → new price, read from the product grids (no extra requests)
 
 ## How restock detection works
 

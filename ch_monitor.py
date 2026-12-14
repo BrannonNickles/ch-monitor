@@ -84,6 +84,7 @@ MAX_PAGES = 40
 CH_RED = 0xB0001E
 RESTOCK_YELLOW = 0xF5C518
 LIVE_GREEN = 0x2ECC71
+PRICE_BLUE = 0x3498DB
 PENDING_GREY = 0x95A5A6
 
 DEEP_CHECK = os.environ.get("CH_DEEP_CHECK", "").strip().lower() in ("1", "true", "yes")
@@ -202,8 +203,29 @@ def categories_from_homepage():
 
 
 # ---------------------------------------------------------------- product grids
+def tile_prices(html):
+    """pid -> price from the hidden <span class="product-metadata" data-price=...> on each tile."""
+    prices = {}
+    for chunk in (html or "").split('class="product-metadata')[1:]:
+        span = chunk.split(">", 1)[0]
+        m = re.search(r'data-price="([\d.,]+)"', span)
+        link = re.search(r'href="([^"]+\.html)', chunk)
+        pm = PRODUCT_RE.match(urlparse(urljoin(BASE, unescape(link.group(1)))).path) if link else None
+        if m and pm:
+            try:
+                prices.setdefault(pm.group("pid"), float(m.group(1).replace(",", "")))
+            except ValueError:
+                pass
+    return prices
+
+
+def money(v):
+    return f"${v:,.2f}"
+
+
 def products_in(html):
     products = {}
+    prices = tile_prices(html)
     for href in links_in(html):
         p = urlparse(urljoin(BASE, href))
         if "chromehearts.com" not in p.netloc:
@@ -215,6 +237,8 @@ def products_in(html):
                 "name": m.group("slug").replace("-", " ").upper(),
                 "category": m.group("cat"),
             })
+            if m.group("pid") in prices:
+                products[m.group("pid")]["price"] = prices[m.group("pid")]
     return products
 
 
@@ -252,6 +276,8 @@ def products_from_category(key):
     for r in results:
         for pid, info in r.items():
             merged.setdefault(pid, info)
+            if "price" not in merged[pid] and "price" in info:
+                merged[pid]["price"] = info["price"]
     return merged
 
 
@@ -368,6 +394,8 @@ LABEL_COLORS = {
     "STOCK LIVE": LIVE_GREEN,
     "RESTOCK": RESTOCK_YELLOW,
     "NEW - STOCK NOT LIVE YET": PENDING_GREY,
+    "PRICE UP": PRICE_BLUE,
+    "PRICE DROP": PRICE_BLUE,
 }
 
 
@@ -482,6 +510,8 @@ def check():
         count = max(len(prods), sum(1 for i in seen.values() if i["category"] == key))
         for pid, info in prods.items():
             seen.setdefault(pid, info)
+            if "price" not in seen[pid] and "price" in info:
+                seen[pid]["price"] = info["price"]
         new_state["categories"][key] = {"count": count}
         old_count = prev["categories"].get(key, {}).get("count")
         if not quiet:
@@ -508,6 +538,12 @@ def check():
         rec = products[pid]
         was_gone = rec.get("in_grid") is False
         rec.update(url=info["url"], category=info["category"], in_grid=True)
+        new_price, old_price = info.get("price"), rec.get("price")
+        if new_price is not None:
+            rec["price"] = new_price
+            if old_price is not None and abs(new_price - old_price) >= 0.01 and not quiet:
+                label = "PRICE UP" if new_price > old_price else "PRICE DROP"
+                alert(pid, label, {"price": f"{money(old_price)} → {money(new_price)}"})
         if was_gone and not quiet:
             d = product_stock(pid, rec["url"])
             if d.get("available") is not False:
@@ -589,7 +625,8 @@ def check():
         for e in alerts:
             t = e["title"]
             kinds.add("stock live" if t.startswith("STOCK LIVE") else
-                      "restock" if t.startswith("RESTOCK") else "drop")
+                      "restock" if t.startswith("RESTOCK") else
+                      "price change" if t.startswith("PRICE") else "drop")
         msg = "Chrome Hearts " + " + ".join(sorted(kinds)) + " detected"
         send(alerts, content=f"{PING} {msg}".strip())
     else:
