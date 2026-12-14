@@ -92,6 +92,26 @@ WATCH = {w.strip().rstrip("/").split("/")[-1].split("?")[0].replace(".html", "")
          for w in os.environ.get("CH_WATCH", "").split(",") if w.strip()}
 COOLDOWN_MIN = float(os.environ.get("CH_COOLDOWN_MIN", "30"))
 WATCH_NEW_HOURS = float(os.environ.get("CH_WATCH_NEW_HOURS", "72"))
+
+
+def _csv(name, default):
+    return {x.strip().lower() for x in os.environ.get(name, default).split(",") if x.strip()}
+
+
+# No RESTOCK alerts for these categories (by URL path) or for products whose name contains
+# any of the CH_MUTE_RESTOCK_WORDS. New products, stock-live and price alerts still come through.
+MUTE_RESTOCK_CATS = _csv("CH_MUTE_RESTOCK", "scents,baccarat,underwear,boxers-leggings,socks")
+MUTE_RESTOCK_WORDS = _csv("CH_MUTE_RESTOCK_WORDS", "incense")
+# Always alert on these product IDs, even inside a muted category, and stock-check them every run.
+ALWAYS_ALERT = {x.upper() for x in _csv("CH_ALWAYS_ALERT", "148310SLVXXX186")}
+WATCH |= ALWAYS_ALERT
+
+
+def restock_muted(pid, rec):
+    if pid.upper() in ALWAYS_ALERT:
+        return False
+    name = (rec.get("name") or "").lower()
+    return rec.get("category", "").lower() in MUTE_RESTOCK_CATS or any(w in name for w in MUTE_RESTOCK_WORDS)
 session = requests.Session()
 session.headers.update(HEADERS)
 
@@ -478,6 +498,9 @@ def check():
 
     def alert(pid, label, d):
         rec = products[pid]
+        if label == "RESTOCK" and restock_muted(pid, rec):
+            log(f"  (muted) skipping RESTOCK for {rec.get('name')} ({pid})")
+            return
         if recently_alerted(rec, label):
             log(f"  (cooldown) skipping {label} for {pid}")
             return

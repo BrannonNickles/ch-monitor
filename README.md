@@ -24,6 +24,11 @@ The monitor remembers whether each product was buyable last time and alerts when
      `196451F3FOSZ02E,https://www.chromehearts.com/hoodie/...html`. Only these get checked every run. Cheap — best for GitHub Actions.
    - `CH_DEEP_CHECK=1` — checks *every* product page each run. Thorough but slower (about 1–2 seconds per product). Best with `--loop` on your own machine.
 
+**Muted restocks:** restock alerts are off for `scents`, `baccarat`, `underwear`/`boxers-leggings` and `socks`,
+and for anything with "incense" in the name. New products, stock-live and price alerts for them still come through.
+The matchstick holder (`148310SLVXXX186`) always alerts and is stock-checked every run.
+Change these with the `CH_MUTE_RESTOCK`, `CH_MUTE_RESTOCK_WORDS` and `CH_ALWAYS_ALERT` variables (comma-separated).
+
 `CH_COOLDOWN_MIN` (default 30) stops the same item pinging over and over if it flickers in and out of stock.
 
 The first run just records what's already up (and posts "monitor is live"), so you only get pinged for new stuff.
