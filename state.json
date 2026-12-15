@@ -25,10 +25,10 @@
       "count": 21
     },
     "shop": {
-      "count": 48
+      "count": 47
     },
     "silichrome": {
-      "count": 3
+      "count": 1
     },
     "slippers": {
       "count": 0
@@ -300,7 +300,7 @@
       "available": false,
       "category": "silichrome",
       "first_seen": "2026-12-14T17:55:17.252143+00:00",
-      "in_grid": true,
+      "in_grid": false,
       "live_sizes": [],
       "name": "CH CROSS",
       "price": 200.0,
@@ -647,7 +647,7 @@
       "available": false,
       "category": "silichrome",
       "first_seen": "2026-12-14T17:55:17.252143+00:00",
-      "in_grid": true,
+      "in_grid": false,
       "live_sizes": [],
       "name": "BS FLEUR PENDANT",
       "price": 200.0,
