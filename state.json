@@ -644,13 +644,11 @@
       "url": "https://www.chromehearts.com/scents/33-scented-candle-set-35g/214141D7BXXX01T.html"
     },
     "216257XXXXXX445": {
-      "available": true,
+      "available": false,
       "category": "silichrome",
       "first_seen": "2026-12-14T17:55:17.252143+00:00",
       "in_grid": true,
-      "live_sizes": [
-        "Purple"
-      ],
+      "live_sizes": [],
       "name": "BS FLEUR PENDANT",
       "price": 200.0,
       "url": "https://www.chromehearts.com/silichrome/bs-fleur-pendant/216257XXXXXX445.html"
