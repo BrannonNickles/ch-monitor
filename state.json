@@ -25,10 +25,10 @@
       "count": 21
     },
     "shop": {
-      "count": 47
+      "count": 48
     },
     "silichrome": {
-      "count": 1
+      "count": 0
     },
     "slippers": {
       "count": 0
@@ -310,7 +310,7 @@
       "available": false,
       "category": "silichrome",
       "first_seen": "2026-12-14T17:55:17.252143+00:00",
-      "in_grid": true,
+      "in_grid": false,
       "live_sizes": [],
       "name": "SILICHROME CROSS PENDANT AND BS FLEUR PENDANT",
       "price": 200.0,
