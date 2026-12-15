@@ -295,13 +295,15 @@
     },
     "175364XXXXXX445": {
       "alerts": {
-        "RESTOCK": "2026-12-15T19:00:25.838284+00:00"
+        "RESTOCK": "2026-12-15T20:00:29.164365+00:00"
       },
-      "available": false,
+      "available": true,
       "category": "silichrome",
       "first_seen": "2026-12-14T17:55:17.252143+00:00",
       "in_grid": true,
-      "live_sizes": [],
+      "live_sizes": [
+        "Purple"
+      ],
       "name": "CH CROSS",
       "price": 200.0,
       "url": "https://www.chromehearts.com/silichrome/ch-cross/175364XXXXXX445.html"
