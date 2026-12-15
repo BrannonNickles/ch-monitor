@@ -22,7 +22,7 @@
       "count": 21
     },
     "shop": {
-      "count": 51
+      "count": 50
     },
     "silichrome": {
       "count": 3
@@ -239,7 +239,7 @@
       "url": "https://www.chromehearts.com/boxers-leggings/leggings/165064XXXXXX140.html"
     },
     "172571CRYXXX273": {
-      "available": true,
+      "available": false,
       "category": "scents",
       "first_seen": "2026-12-06T23:04:23.580728+00:00",
       "in_grid": true,
