@@ -570,6 +570,7 @@
       "in_grid": true,
       "live_sizes": [
         "Black",
+        "L",
         "M",
         "Multi Color",
         "S",
