@@ -16,7 +16,7 @@
       "count": 0
     },
     "intimates": {
-      "count": 5
+      "count": 4
     },
     "scarf": {
       "count": 0
@@ -40,7 +40,7 @@
       "count": 0
     },
     "underwear": {
-      "count": 11
+      "count": 10
     }
   },
   "products": {
@@ -535,7 +535,7 @@
       "available": false,
       "category": "intimates",
       "first_seen": "2026-12-06T23:04:23.580728+00:00",
-      "in_grid": true,
+      "in_grid": false,
       "live_sizes": [],
       "name": "LACE UNDERWIRE BRA",
       "price": 385.0,
