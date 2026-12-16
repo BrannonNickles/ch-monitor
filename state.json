@@ -532,13 +532,11 @@
       "url": "https://www.chromehearts.com/intimates/lace-thong/201635AFWXXX033.html"
     },
     "202334AFWXXX030": {
-      "available": true,
+      "available": false,
       "category": "intimates",
       "first_seen": "2026-12-06T23:04:23.580728+00:00",
       "in_grid": true,
-      "live_sizes": [
-        "34C"
-      ],
+      "live_sizes": [],
       "name": "LACE UNDERWIRE BRA",
       "price": 385.0,
       "url": "https://www.chromehearts.com/intimates/lace-underwire-bra/202334AFWXXX030.html"
