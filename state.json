@@ -458,7 +458,12 @@
       "category": "socks",
       "first_seen": "2026-12-06T23:04:23.580728+00:00",
       "in_grid": true,
-      "live_sizes": [],
+      "live_sizes": [
+        "Black White Red",
+        "Blue Purple Red",
+        "L",
+        "M"
+      ],
       "name": "FOTI SOCKS",
       "price": 255.0,
       "url": "https://www.chromehearts.com/socks/foti-socks/180459XXXXXX389.html"
@@ -468,7 +473,10 @@
       "category": "socks",
       "first_seen": "2026-12-06T23:04:23.580728+00:00",
       "in_grid": true,
-      "live_sizes": [],
+      "live_sizes": [
+        "M",
+        "S"
+      ],
       "name": "WOMENS SPORT",
       "price": 255.0,
       "url": "https://www.chromehearts.com/socks/womens-sport/191715D5DXXX408.html"
@@ -478,7 +486,10 @@
       "category": "socks",
       "first_seen": "2026-12-06T23:04:23.580728+00:00",
       "in_grid": true,
-      "live_sizes": [],
+      "live_sizes": [
+        "L",
+        "M"
+      ],
       "name": "EXECUTIVE SOCKS",
       "price": 255.0,
       "url": "https://www.chromehearts.com/socks/executive-socks/191716ADLXXX406.html"
@@ -488,7 +499,12 @@
       "category": "intimates",
       "first_seen": "2026-12-06T23:04:23.580728+00:00",
       "in_grid": true,
-      "live_sizes": [],
+      "live_sizes": [
+        "L",
+        "M",
+        "S",
+        "XS"
+      ],
       "name": "LACE HIGH WAISTED BRIEF",
       "price": 385.0,
       "url": "https://www.chromehearts.com/intimates/lace-high-waisted-brief/201583AFWXXX033.html"
@@ -498,7 +514,9 @@
       "category": "intimates",
       "first_seen": "2026-12-06T23:04:23.580728+00:00",
       "in_grid": true,
-      "live_sizes": [],
+      "live_sizes": [
+        "L"
+      ],
       "name": "LACE TEDDY",
       "price": 990.0,
       "url": "https://www.chromehearts.com/intimates/lace-teddy/201585AFWXXX030.html"
@@ -548,7 +566,14 @@
       "category": "boxers-leggings",
       "first_seen": "2026-12-06T23:04:23.580728+00:00",
       "in_grid": true,
-      "live_sizes": [],
+      "live_sizes": [
+        "Black",
+        "L",
+        "Multi Color",
+        "S",
+        "XL",
+        "XXL"
+      ],
       "name": "FOTI BOXER BRIEF   LONG",
       "price": 110.0,
       "url": "https://www.chromehearts.com/boxers-leggings/foti-boxer-brief---long/208280XXXXXXXXX.html"
@@ -578,7 +603,18 @@
       "category": "boxers-leggings",
       "first_seen": "2026-12-06T23:04:23.580728+00:00",
       "in_grid": true,
-      "live_sizes": [],
+      "live_sizes": [
+        "Baby Blue",
+        "Black Stencil",
+        "L",
+        "M",
+        "Multi Black Stencil",
+        "Multi White Stencil",
+        "Red",
+        "S",
+        "XL",
+        "XXL"
+      ],
       "name": "BOXER BRIEF   CLASSIC RIB",
       "price": 130.0,
       "url": "https://www.chromehearts.com/boxers-leggings/boxer-brief---classic-rib/209670XXXXXXXXX.html"
