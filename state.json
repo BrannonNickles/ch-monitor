@@ -508,13 +508,11 @@
       "url": "https://www.chromehearts.com/intimates/lace-high-waisted-brief/201583AFWXXX033.html"
     },
     "201585AFWXXX030": {
-      "available": true,
+      "available": false,
       "category": "intimates",
       "first_seen": "2026-12-06T23:04:23.580728+00:00",
       "in_grid": true,
-      "live_sizes": [
-        "L"
-      ],
+      "live_sizes": [],
       "name": "LACE TEDDY",
       "price": 990.0,
       "url": "https://www.chromehearts.com/intimates/lace-teddy/201585AFWXXX030.html"
