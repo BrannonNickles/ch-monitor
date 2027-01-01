@@ -498,7 +498,6 @@
       "in_grid": true,
       "live_sizes": [
         "L",
-        "M",
         "S",
         "XS"
       ],
